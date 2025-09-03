@@ -2,6 +2,7 @@
 import { Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
 import { Badge } from "../ui/badge";
+import { cn } from "@/lib/utils";
 
 const experiences = [
   {

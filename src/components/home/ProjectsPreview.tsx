@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link";
 import { ProjectCard } from "../projects/ProjectCard";
 import { Button } from "../ui/button";
