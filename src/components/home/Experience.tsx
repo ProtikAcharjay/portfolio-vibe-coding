@@ -1,6 +1,7 @@
 "use client";
 import { Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
+import { Badge } from "../ui/badge";
 
 const experiences = [
   {
@@ -23,39 +24,64 @@ const experiences = [
   },
 ];
 
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+
 export function Experience() {
   return (
-    <section id="experience" className="container mx-auto px-4 md:px-6 py-12 md:py-20 scroll-mt-20">
-      <h2 className="text-3xl font-bold text-center mb-12">Work Experience</h2>
+    <motion.section 
+      id="experience" 
+      className="py-20 md:py-32 scroll-mt-16"
+      variants={sectionVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+    >
+      <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Work Experience</h2>
       <div className="relative max-w-3xl mx-auto">
-        <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2" />
-        {experiences.map((experience, index) => (
-          <motion.div
-            key={index}
-            initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: index * 0.2 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <div className="flex items-center justify-center mb-4 md:mb-0">
-              <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
-                <div className="bg-card p-6 rounded-lg shadow-lg border border-transparent hover:border-primary/50 transition-colors">
-                  <div className="flex items-center justify-between mb-2">
-                    <h3 className="text-xl font-bold text-primary">{experience.role}</h3>
-                    <p className="text-sm text-muted-foreground">{experience.duration}</p>
-                  </div>
-                  <p className="font-semibold mb-3">{experience.company}</p>
-                  <p className="text-muted-foreground">{experience.description}</p>
+        <div 
+          className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2"
+          aria-hidden="true"
+        />
+        <div className="space-y-16">
+          {experiences.map((experience, index) => (
+            <motion.div
+              key={index}
+              custom={index}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="relative flex items-center"
+            >
+                <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
+                    <div className="bg-background p-2 rounded-full border-2 border-primary">
+                        <Briefcase className="h-6 w-6 text-primary" />
+                    </div>
                 </div>
+
+              <div className={cn(
+                  "w-full md:w-1/2 p-6 bg-card rounded-lg border border-border/20 shadow-sm hover:shadow-primary/20 transition-shadow duration-300",
+                  index % 2 === 0 ? "md:pr-16" : "md:ml-auto md:pl-16 md:text-right"
+              )}>
+                <p className="text-sm text-muted-foreground mb-1">{experience.duration}</p>
+                <h3 className="text-xl font-bold text-card-foreground">{experience.role}</h3>
+                <p className="font-semibold text-primary mb-3">{experience.company}</p>
+                <p className="text-muted-foreground text-sm text-balance">{experience.description}</p>
               </div>
-              <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-background p-2 rounded-full border-2 border-primary">
-                <Briefcase className="h-6 w-6 text-primary" />
-              </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -25,21 +25,21 @@ export function ProjectCard({
   githubUrl,
 }: ProjectCardProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden hover:shadow-lg transition-shadow duration-300">
-      <CardHeader>
-        <div className="aspect-video relative mb-4">
+    <Card className="flex flex-col h-full overflow-hidden border border-border/20 shadow-sm hover:shadow-primary/20 transition-shadow duration-300 group">
+       <div className="aspect-video overflow-hidden relative">
           <Image
             src={imageUrl}
             alt={title}
             fill
-            className="object-cover rounded-md"
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
             data-ai-hint={imageHint}
           />
         </div>
+      <CardHeader>
         <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent className="flex-grow">
-        <p className="text-muted-foreground text-sm mb-4">{description}</p>
+        <p className="text-muted-foreground text-sm mb-4 text-balance">{description}</p>
         <div className="flex flex-wrap gap-2">
           {tags.map((tag) => (
             <Badge key={tag} variant="secondary">
@@ -57,9 +57,9 @@ export function ProjectCard({
           </Button>
         )}
         {liveUrl && (
-          <Button variant="default" size="icon" asChild>
+          <Button variant="default" asChild>
             <a href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${title} live demo`}>
-              <ExternalLink className="h-4 w-4" />
+              Live Demo <ExternalLink className="h-4 w-4 ml-2" />
             </a>
           </Button>
         )}

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ProjectCard } from "../projects/ProjectCard";
 import { Button } from "../ui/button";
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+
 
 const previewProjects = [
   {
@@ -33,22 +35,54 @@ const previewProjects = [
   },
 ];
 
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
 export function ProjectsPreview() {
   return (
-    <section id="projects-preview">
-      <h2 className="text-3xl font-bold text-center mb-8">Featured Projects</h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-        {previewProjects.map((project) => (
-          <ProjectCard key={project.title} {...project} />
+    <motion.section 
+        id="projects-preview" 
+        className="py-20 md:py-32"
+        variants={sectionVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+    >
+      <motion.h2 
+        className="text-3xl md:text-4xl font-bold text-center mb-12"
+        variants={itemVariants}
+    >
+        Featured Projects
+    </motion.h2>
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        {previewProjects.map((project, i) => (
+          <motion.div key={project.title} variants={itemVariants}>
+            <ProjectCard {...project} />
+          </motion.div>
         ))}
       </div>
-      <div className="text-center">
+      <motion.div className="text-center" variants={itemVariants}>
         <Button asChild variant="outline" size="lg">
           <Link href="/projects">
             View All Projects <ArrowRight className="ml-2 h-5 w-5" />
           </Link>
         </Button>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 }

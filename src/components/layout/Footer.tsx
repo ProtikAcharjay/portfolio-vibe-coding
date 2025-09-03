@@ -1,4 +1,4 @@
-import { Github, Linkedin, Twitter, Package } from "lucide-react";
+import { Github, Linkedin, Twitter } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
 
@@ -6,13 +6,9 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-muted/40">
-      <div className="container py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <Link href="/" className="flex items-center space-x-2">
-          <Package className="h-6 w-6 text-primary" />
-          <span className="font-bold">FolioForge</span>
-        </Link>
-        <p className="text-sm text-muted-foreground">
+    <footer className="w-full border-t border-border/40 bg-background/80 backdrop-blur-sm">
+      <div className="container max-w-screen-2xl py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+        <p>
           &copy; {currentYear} FolioForge. All rights reserved.
         </p>
         <div className="flex items-center space-x-2">

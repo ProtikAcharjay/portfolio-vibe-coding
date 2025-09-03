@@ -5,11 +5,11 @@ import { ProjectsPreview } from "@/components/home/ProjectsPreview";
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-16 md:gap-24">
-      <Hero />
-      <About />
-      <Experience />
-      <ProjectsPreview />
+    <div className="container max-w-screen-2xl">
+        <Hero />
+        <About />
+        <Experience />
+        <ProjectsPreview />
     </div>
   );
 }
