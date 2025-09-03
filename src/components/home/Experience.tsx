@@ -1,4 +1,6 @@
+"use client";
 import { Briefcase } from "lucide-react";
+import { motion } from "framer-motion";
 
 const experiences = [
   {
@@ -23,25 +25,35 @@ const experiences = [
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-20">
+    <section id="experience" className="container mx-auto px-4 md:px-6 py-12 md:py-20 scroll-mt-20">
       <h2 className="text-3xl font-bold text-center mb-12">Work Experience</h2>
-      <div className="relative">
-        <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2"></div>
-        {experiences.map((exp, index) => (
-          <div key={index} className="mb-12 flex items-center w-full">
-            <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
-              <div className={`p-6 rounded-lg shadow-md bg-card border hover:shadow-xl transition-shadow ${index % 2 === 0 ? 'text-left' : ''}`}>
-                <h3 className="font-bold text-xl text-primary">{exp.role}</h3>
-                <p className="font-semibold mb-1">{exp.company}</p>
-                <p className="text-sm text-muted-foreground mb-3">{exp.duration}</p>
-                <p className="text-sm">{exp.description}</p>
+      <div className="relative max-w-3xl mx-auto">
+        <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2" />
+        {experiences.map((experience, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, x: index % 2 === 0 ? -100 : 100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: index * 0.2 }}
+            viewport={{ once: true }}
+            className="mb-12"
+          >
+            <div className="flex items-center justify-center mb-4 md:mb-0">
+              <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'}`}>
+                <div className="bg-card p-6 rounded-lg shadow-lg border border-transparent hover:border-primary/50 transition-colors">
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-xl font-bold text-primary">{experience.role}</h3>
+                    <p className="text-sm text-muted-foreground">{experience.duration}</p>
+                  </div>
+                  <p className="font-semibold mb-3">{experience.company}</p>
+                  <p className="text-muted-foreground">{experience.description}</p>
+                </div>
+              </div>
+              <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-background p-2 rounded-full border-2 border-primary">
+                <Briefcase className="h-6 w-6 text-primary" />
               </div>
             </div>
-            <div className="absolute left-1/2 -translate-x-1/2 bg-background p-2 rounded-full border-2 border-primary">
-              <Briefcase className="h-6 w-6 text-primary" />
-            </div>
-            <div className={`w-1/2 ${index % 2 === 0 ? 'pl-8' : 'pr-8'}`}></div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

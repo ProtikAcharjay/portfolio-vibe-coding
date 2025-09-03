@@ -1,5 +1,6 @@
+"use client";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { motion } from "framer-motion";
 import { Code, Database, Server, Cloud, BrainCircuit, Paintbrush } from "lucide-react";
 
 const skills = [
@@ -11,30 +12,52 @@ const skills = [
   { icon: Paintbrush, name: "Soft Skills", list: "Problem Solving, Communication, Teamwork" },
 ];
 
+const fadeInAnimationVariants = {
+  initial: {
+    opacity: 0,
+    y: 100,
+  },
+  animate: (index: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: 0.05 * index,
+    },
+  }),
+};
+
 export function About() {
   return (
-    <section id="about" className="scroll-mt-20">
+    <section id="about" className="container mx-auto px-4 md:px-6 py-12 md:py-20 scroll-mt-20">
       <h2 className="text-3xl font-bold text-center mb-2">About Me & Skills</h2>
-      <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">
-        A passionate developer with a knack for building robust and scalable applications. Here&apos;s a look at the technologies I work with.
+      <p className="text-muted-foreground text-center mb-12 max-w-3xl mx-auto">
+        A passionate developer with a knack for building robust and scalable applications. Here&apos;s a snapshot of the technologies and skills I command.
       </p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {skills.map((skill, index) => (
-          <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-lg font-medium">{skill.name}</CardTitle>
-              <skill.icon className="h-6 w-6 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="flex flex-wrap gap-2">
-                {skill.list.split(', ').map((item) => (
-                   <Badge key={item} variant="secondary">{item}</Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <motion.li
+            key={index}
+            className="bg-card p-6 rounded-lg border border-transparent hover:border-primary/50 transition-colors duration-300"
+            variants={fadeInAnimationVariants}
+            initial="initial"
+            whileInView="animate"
+            viewport={{
+              once: true,
+            }}
+            custom={index}
+          >
+            <div className="flex items-center gap-4 mb-4">
+              <skill.icon className="h-8 w-8 text-primary" />
+              <h3 className="text-xl font-bold">{skill.name}</h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {skill.list.split(', ').map((item) => (
+                 <Badge key={item} variant="secondary" className="text-sm">{item}</Badge>
+              ))}
+            </div>
+          </motion.li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
